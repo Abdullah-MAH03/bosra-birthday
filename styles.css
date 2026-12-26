@@ -612,7 +612,6 @@
 
   .birthday-copy {
     text-align: center;
-    grid-row: 2;
   }
 
   .birthday-eyebrow,
@@ -644,7 +643,6 @@
 
   .birthday-art {
     min-height: min(112vw, 440px);
-    grid-row: 1;
   }
 
   .birthday-photo-frame {
