@@ -10,7 +10,6 @@ const surpriseDialog = document.querySelector("#birthday-surprise");
 const surpriseButton = document.querySelector(".birthday-surprise-button");
 const surpriseCloseButton = document.querySelector(".birthday-surprise-close");
 const surpriseVideo = document.querySelector(".birthday-surprise-video");
-const surprisePhoto = document.querySelector(".birthday-surprise-photo");
 
 for (let index = 0; index < 18; index += 1) {
   const piece = document.createElement("span");
@@ -67,13 +66,6 @@ surpriseButton.addEventListener("click", () => {
 
 surpriseVideo.addEventListener("ended", () => {
   surpriseDialog.classList.add("is-revealed");
-  surprisePhoto.animate(
-    [
-      { opacity: 0, transform: "scale(0.78)" },
-      { opacity: 1, transform: "scale(1)" },
-    ],
-    { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
-  );
 });
 
 surpriseCloseButton.addEventListener("click", () => {
