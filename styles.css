@@ -270,6 +270,41 @@
   outline-offset: 4px;
 }
 
+.birthday-video-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 20px;
+  border: 1px solid rgb(201 89 109 / 28%);
+  border-radius: 999px;
+  background: rgb(255 250 244 / 76%);
+  color: var(--birthday-rose-deep);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.birthday-video-button:hover {
+  transform: translateY(-2px);
+  border-color: var(--birthday-rose);
+  background: white;
+  box-shadow: 0 9px 22px rgb(201 89 109 / 13%);
+}
+
+.birthday-video-button:focus-visible,
+.birthday-video-close:focus-visible {
+  outline: 3px solid var(--birthday-ink);
+  outline-offset: 4px;
+}
+
 .birthday-cake-button:focus-visible,
 .birthday-cake-close:focus-visible {
   outline: 3px solid var(--birthday-ink);
@@ -820,6 +855,85 @@ body {
 .birthday-surprise-dialog.is-revealed .birthday-surprise-photo {
   display: block;
   animation: surprise-photo-pop 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.birthday-video-dialog {
+  position: fixed;
+  display: none;
+  box-sizing: border-box;
+  width: min(900px, calc(100vw - 2rem));
+  height: min(760px, calc(100dvh - 2rem));
+  max-width: 900px;
+  max-height: calc(100dvh - 2rem);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  overflow: hidden;
+  margin: auto;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+  border: 1px solid #ead4ce;
+  border-radius: 24px;
+  background: #fffaf4;
+  box-shadow: 0 24px 80px rgb(57 37 41 / 28%);
+  color: var(--birthday-ink);
+  font-family: "Manrope", sans-serif;
+  inset: 0;
+}
+
+.birthday-video-dialog[open] {
+  display: grid;
+}
+
+.birthday-video-dialog::backdrop {
+  background: rgb(57 37 41 / 72%);
+  backdrop-filter: blur(6px);
+}
+
+.birthday-video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.birthday-video-heading h2 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.25rem, 4vw, 1.8rem);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.birthday-video-close {
+  flex: 0 0 auto;
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(121 77 79 / 15%);
+  border-radius: 50%;
+  background: white;
+  color: var(--birthday-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.birthday-video-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 14px;
+  background: #20191a;
+  object-fit: contain;
+}
+
+.birthday-video-status {
+  margin: 0;
+  color: var(--birthday-rose-deep);
+  font-size: 0.85rem;
+  text-align: center;
 }
 
 @keyframes surprise-photo-pop {

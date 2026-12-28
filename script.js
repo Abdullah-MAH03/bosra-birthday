@@ -10,6 +10,11 @@ const surpriseDialog = document.querySelector("#birthday-surprise");
 const surpriseButton = document.querySelector(".birthday-surprise-button");
 const surpriseCloseButton = document.querySelector(".birthday-surprise-close");
 const surpriseVideo = document.querySelector(".birthday-surprise-video");
+const videoDialog = document.querySelector("#birthday-video-dialog");
+const videoButton = document.querySelector(".birthday-video-button");
+const videoCloseButton = document.querySelector(".birthday-video-close");
+const videoPlayer = document.querySelector(".birthday-video-player");
+const videoStatus = document.querySelector(".birthday-video-status");
 
 for (let index = 0; index < 18; index += 1) {
   const piece = document.createElement("span");
@@ -84,4 +89,46 @@ surpriseDialog.addEventListener("click", (event) => {
   if (event.target === surpriseDialog) {
     surpriseCloseButton.click();
   }
+});
+
+videoButton.addEventListener("click", () => {
+  videoStatus.hidden = true;
+  videoStatus.textContent = "";
+  videoPlayer.currentTime = 0;
+  videoDialog.showModal();
+  videoPlayer.play().catch((error) => {
+    if (error.name === "AbortError") {
+      return;
+    }
+
+    videoStatus.textContent =
+      "Playback couldn't start automatically. Press play on the video to start it.";
+    videoStatus.hidden = false;
+    console.error("Birthday video playback failed", error);
+  });
+});
+
+function closeBirthdayVideo() {
+  videoPlayer.pause();
+  videoPlayer.currentTime = 0;
+  videoDialog.close();
+}
+
+videoCloseButton.addEventListener("click", closeBirthdayVideo);
+
+videoDialog.addEventListener("close", () => {
+  videoPlayer.pause();
+  videoPlayer.currentTime = 0;
+});
+
+videoDialog.addEventListener("click", (event) => {
+  if (event.target === videoDialog) {
+    closeBirthdayVideo();
+  }
+});
+
+videoPlayer.addEventListener("error", () => {
+  videoStatus.textContent =
+    "The video couldn't be loaded. Make sure birthday-video.mp4 is included with the page.";
+  videoStatus.hidden = false;
 });

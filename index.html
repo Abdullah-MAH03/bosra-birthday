@@ -89,6 +89,15 @@
               <span>Surprise!!!</span>
               <span aria-hidden="true">🎁</span>
             </button>
+            <button
+              class="birthday-video-button"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="birthday-video-dialog"
+            >
+              <span>Video</span>
+              <span aria-hidden="true">▶</span>
+            </button>
           </div>
 
           <div class="birthday-signoff">
@@ -236,6 +245,31 @@
         src="./surprise-photo.jpeg"
         alt="A birthday cake with a special message"
       />
+    </dialog>
+
+    <dialog
+      class="birthday-video-dialog"
+      id="birthday-video-dialog"
+      aria-labelledby="birthday-video-title"
+    >
+      <div class="birthday-video-heading">
+        <h2 id="birthday-video-title">A birthday video for you</h2>
+        <button
+          class="birthday-video-close"
+          type="button"
+          aria-label="Close birthday video"
+        >
+          ×
+        </button>
+      </div>
+      <video
+        class="birthday-video-player"
+        src="./birthday-video.mp4"
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+      <p class="birthday-video-status" role="status" hidden></p>
     </dialog>
   </body>
 </html>

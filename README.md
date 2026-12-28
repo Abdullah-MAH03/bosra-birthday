@@ -14,6 +14,8 @@ needed for the optional Google Font.
   another photo.
 - Update the text inside the `birthday-note-copy` element in `index.html` to
   change the birthday note.
+- The **Video** button plays `birthday-video.mp4`. Replace that file to use a
+  different video.
 - Select **Cakes here** to open the animated cake and balloons. Tap a balloon to
   pop it, or tap the candle to blow it out.
 - Edit `styles.css` to customize the colors, layout, or animations.
